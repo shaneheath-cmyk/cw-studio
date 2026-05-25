@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CW Visual Studio — Collective Writings</title>
+  <style>
+    :root {
+      --gold:#C9A84C;--gold-dim:rgba(201,168,76,0.1);--black:#080808;--surface:#111111;
+      --surface2:#181818;--surface3:#1e1e1e;--border:rgba(201,168,76,0.15);
+      --border2:rgba(255,255,255,0.06);--text:#F2F0EB;--muted:rgba(242,240,235,0.4);
+      --green:#2ECC71;--red:#E74C3C;--amber:#F39C12;--blue:#5B8DEF;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--black);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;font-size:14px;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:100;}
+    .h-left{display:flex;align-items:center;gap:14px;}
+    .h-logo{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+    .h-sub{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:2px;}
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+    .pill-green{background:rgba(46,204,113,0.1);color:var(--green);border:1px solid rgba(46,204,113,0.2);}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+    .tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface);padding:0 32px;overflow-x:auto;}
+    .tab{padding:12px 20px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap;}
+    .tab:hover{color:var(--text);}
+    .tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+    .panel{display:none;padding:32px;max-width:1200px;margin:0 auto;}
+    .panel.active{display:block;}
+    .sl{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+    .sl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* SHOT BOARD */
+    .shot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+    .shot-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color 0.2s;}
+    .shot-card:hover{border-color:rgba(201,168,76,0.4);}
+    .shot-img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;}
+    .shot-img img{width:100%;height:100%;object-fit:cover;}
+    .shot-body{padding:14px;}
+    .shot-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+    .shot-title{font-size:13px;font-weight:700;margin-bottom:6px;line-height:1.3;}
+    .shot-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+    .shot-tags{display:flex;gap:5px;flex-wrap:wrap;}
+    .stag{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--gold-dim);color:var(--gold);border:1px solid var(--border);}
+
+    /* PROMPT MANAGER */
+    .prompt-form{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px;margin-bottom:24px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+    @media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+    .fl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block;}
+    .fi{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:4px;padding:9px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;}
+    .fi:focus{border-color:var(--gold);}
+    .fi-ta{min-height:100px;resize:vertical;}
+    .btn-add{background:var(--gold);color:var(--black);border:none;border-radius:4px;padding:10px 24px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;}
+
+    /* ASSET LIBRARY */
+    .asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+    .asset-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;transition:border-color 0.2s;}
+    .asset-card:hover{border-color:rgba(201,168,76,0.4);}
+    .asset-thumb{width:100%;aspect-ratio:1;object-fit:cover;background:var(--surface2);}
+    .asset-thumb img{width:100%;height:100%;object-fit:cover;}
+    .asset-info{padding:10px;}
+    .asset-name{font-size:11px;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .asset-meta{font-size:9px;color:var(--muted);letter-spacing:1px;}
+
+    /* PROMPT LIST */
+    .prompt-list{display:flex;flex-direction:column;gap:10px;}
+    .prompt-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px;display:flex;gap:14px;align-items:flex-start;}
+    .prompt-num{font-size:11px;font-weight:800;color:var(--gold);min-width:28px;}
+    .prompt-text{font-size:12px;line-height:1.7;color:rgba(242,240,235,0.8);flex:1;}
+    .prompt-tags-col{display:flex;flex-direction:column;gap:5px;min-width:100px;}
+    .copy-btn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:3px;padding:4px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
+    .copy-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+    .empty{text-align:center;padding:60px;color:var(--muted);font-size:12px;}
+    .loading{text-align:center;padding:60px;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;}
+    .save-result{margin-top:10px;padding:8px 12px;border-radius:4px;font-size:11px;display:none;}
+    .ok{background:rgba(46,204,113,0.1);color:var(--green);border:1px solid rgba(46,204,113,0.2);}
+    .er{background:rgba(231,76,60,0.1);color:var(--red);border:1px solid rgba(231,76,60,0.2);}
+  </style>
+</head>
+<body>
+<header>
+  <div class="h-left">
+    <div>
+      <div class="h-logo">CW Visual Studio</div>
+      <div class="h-sub">Collective Writings · Creative Production Command Centre</div>
+    </div>
+  </div>
+  <div class="pill pill-green"><span class="dot"></span>GCC Active</div>
+</header>
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('shotboard')">Shot Board</div>
+  <div class="tab" onclick="switchTab('prompts')">Prompt Manager</div>
+  <div class="tab" onclick="switchTab('assets')">Asset Library</div>
+</div>
+
+<!-- SHOT BOARD -->
+<div id="panel-shotboard" class="panel active">
+  <div class="sl">Genesis B1 — Production Shot Board</div>
+  <div class="shot-grid" id="shot-grid"><div class="loading">Loading assets…</div></div>
+</div>
+
+<!-- PROMPT MANAGER -->
+<div id="panel-prompts" class="panel">
+  <div class="sl">Scene Prompt Library</div>
+  <div class="prompt-form">
+    <div class="form-row">
+      <div>
+        <label class="fl">Project / Series</label>
+        <select class="fi" id="p-project">
+          <option>Genesis of the Ghost — B1</option>
+          <option>Guy Clements Chronicles</option>
+          <option>Mulwaree Echoes</option>
+          <option>Hollow King of Goulburn</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl">Scene Label</label>
+        <input class="fi" id="p-label" type="text" placeholder="e.g. GEN_B1_SCENE_07" />
+      </div>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="fl">Prompt Text</label>
+      <textarea class="fi fi-ta" id="p-text" placeholder="Full cinematic scene prompt…"></textarea>
+    </div>
+    <div class="form-row">
+      <div>
+        <label class="fl">Tags (comma separated)</label>
+        <input class="fi" id="p-tags" type="text" placeholder="action, xylos-kor, night" />
+      </div>
+      <div>
+        <label class="fl">Format</label>
+        <select class="fi" id="p-format">
+          <option>Sora Video</option>
+          <option>Midjourney</option>
+          <option>DALL-E</option>
+          <option>Cover Art</option>
+          <option>Character Plate</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-add" onclick="savePrompt()">Save Prompt</button>
+    <div class="save-result" id="save-result"></div>
+  </div>
+  <div class="prompt-list" id="prompt-list"><div class="loading">Loading prompts…</div></div>
+</div>
+
+<!-- ASSET LIBRARY -->
+<div id="panel-assets" class="panel">
+  <div class="sl">GCC Studio Assets</div>
+  <div class="asset-grid" id="asset-grid"><div class="loading">Loading assets…</div></div>
+</div>
+
+<script>
+const API_KEY = '8c0aa374be3a4d9cb50ef5905c48ce62';
+const APP_ID  = '6a09c0c145d07632a00a058f';
+const BASE    = `https://app.base44.com/api/apps/${APP_ID}/entities`;
+
+async function apiFetch(entity, q={}) {
+  const params = new URLSearchParams({...q, limit:200});
+  const r = await fetch(`${BASE}/${entity}?${params}`, { headers: {'api_key': API_KEY} });
+  return r.json();
+}
+async function apiPost(entity, data) {
+  const r = await fetch(`${BASE}/${entity}`, {
+    method:'POST', headers:{'Content-Type':'application/json','api_key':API_KEY}, body:JSON.stringify(data)
+  });
+  return r.json();
+}
+
+function switchTab(t) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('panel-'+t).classList.add('active');
+  const tabs=['shotboard','prompts','assets'];
+  document.querySelectorAll('.tab')[tabs.indexOf(t)]?.classList.add('active');
+  if(t==='assets') loadAssets();
+  if(t==='prompts') loadPrompts();
+}
+
+// SHOT BOARD — pulls from CWStudioAsset filtered to GCC
+async function loadShotBoard() {
+  const grid = document.getElementById('shot-grid');
+  try {
+    const data = await apiFetch('CWStudioAsset');
+    const assets = (data.records||data||[]).filter(a=>
+      (a.project||'').toLowerCase().includes('genesis') || (a.project||'').toLowerCase().includes('gcc')
+    );
+    if(!assets.length) {
+      // Show canonical Genesis B1 shots from prompt pack
+      grid.innerHTML = genesisShots.map((s,i) => `
+        <div class="shot-card">
+          <div class="shot-img">Scene ${i+1} — No render yet</div>
+          <div class="shot-body">
+            <div class="shot-label">GEN_B1_SCENE_${String(i+1).padStart(2,'0')}</div>
+            <div class="shot-title">${s.title}</div>
+            <div class="shot-desc">${s.desc}</div>
+            <div class="shot-tags">${s.tags.map(t=>`<span class="stag">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+      `).join('');
+      return;
+    }
+    grid.innerHTML = assets.map(a=>`
+      <div class="shot-card">
+        <div class="shot-img">${a.url ? `<img src="${a.url}" alt="${a.label||''}" loading="lazy"/>` : 'No image'}</div>
+        <div class="shot-body">
+          <div class="shot-label">${a.label||'—'}</div>
+          <div class="shot-title">${a.character||a.asset_type||'—'}</div>
+          <div class="shot-desc">${a.notes||''}</div>
+          <div class="shot-tags"><span class="stag">${a.format||'—'}</span><span class="stag">${a.status||'—'}</span></div>
+        </div>
+      </div>
+    `).join('');
+  } catch(e){ grid.innerHTML='<div class="empty">Failed to load shot board.</div>'; }
+}
+
+// Static Genesis B1 shot index
+const genesisShots = [
+  {title:'The First Manifestation',desc:'Xylos Kor emerges from digital static. Server room. Blue-black light.',tags:['xylos-kor','manifestation','opening']},
+  {title:'Boardroom Reckoning',desc:'Orion executives frozen. Xylos Kor materialises at head of table.',tags:['boardroom','corporate','tension']},
+  {title:'Shadow Protocol Activation',desc:'Global network map. Red nodes cascade like wildfire.',tags:['cyber','global','network']},
+  {title:'The Pursuit',desc:'Alex Miller sprinting through brutalist Orion corridors. Pursuit drones behind.',tags:['action','pursuit','alex']},
+  {title:'The Negotiation',desc:'Alex and Orion Alpha face to face. Glass tower. Storm outside.',tags:['negotiation','orion-alpha','tension']},
+  {title:'Dissolution',desc:'Xylos Kor fragments into data streams. Sacrifice sequence.',tags:['dissolution','climax','xylos-kor']},
+  {title:"Orion Alpha's Global Address",desc:'Orion Alpha broadcasts to all screens worldwide. Triptych.',tags:['orion-alpha','broadcast','climax']},
+  {title:'The Extraction',desc:'Alex Miller pulled from a collapsing facility by an unknown operative.',tags:['extraction','action','alex']},
+  {title:'EMP Drone Pulse',desc:'Aerial shot. Orion drones deploy EMP pulse over city grid.',tags:['drone','emp','aerial']},
+  {title:'Bipedal Droid Deployment',desc:'Orion bipedal droids surface from underground at HQ perimeter.',tags:['droids','orion-hq','deployment']},
+  {title:'Lunar Far-Side Strike',desc:'Stealth missile launched from lunar facility. Long black vessel.',tags:['lunar','missile','space']},
+  {title:'Lab 7 Incident',desc:'Dr Carter discovers the breach. Lab 7, chaos, emergency lighting.',tags:['lab7','dr-carter','breach']},
+  {title:'City in Mist',desc:'Sydney skyline silhouette. Xylos Kor watching from above.',tags:['sydney','establishing','atmospheric']},
+];
+
+async function loadAssets() {
+  const grid = document.getElementById('asset-grid');
+  try {
+    const data = await apiFetch('CWStudioAsset');
+    const assets = data.records||data||[];
+    if(!assets.length){grid.innerHTML='<div class="empty">No assets registered yet.</div>';return;}
+    grid.innerHTML = assets.map(a=>`
+      <div class="asset-card">
+        <div class="asset-thumb">${a.url?`<img src="${a.url}" loading="lazy"/>`:'No image'}</div>
+        <div class="asset-info">
+          <div class="asset-name">${a.label||a.character||'Untitled'}</div>
+          <div class="asset-meta">${a.project||'—'} · ${a.format||'—'}</div>
+        </div>
+      </div>
+    `).join('');
+  } catch(e){grid.innerHTML='<div class="empty">Failed to load assets.</div>';}
+}
+
+async function loadPrompts() {
+  const list = document.getElementById('prompt-list');
+  // Show the canonical Genesis B1 prompt pack
+  list.innerHTML = genesisShots.map((s,i)=>`
+    <div class="prompt-item">
+      <span class="prompt-num">${String(i+1).padStart(2,'0')}</span>
+      <span class="prompt-text">${s.title} — ${s.desc}</span>
+      <div class="prompt-tags-col">
+        ${s.tags.map(t=>`<span class="stag">${t}</span>`).join('')}
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('${s.desc.replace(/'/g,"\\'")}')">Copy</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function savePrompt() {
+  const proj = document.getElementById('p-project').value;
+  const label = document.getElementById('p-label').value.trim();
+  const text = document.getElementById('p-text').value.trim();
+  const tags = document.getElementById('p-tags').value.trim();
+  const format = document.getElementById('p-format').value;
+  const res = document.getElementById('save-result');
+
+  if(!label||!text){res.textContent='Label and prompt text required.';res.className='save-result er';res.style.display='block';return;}
+
+  try {
+    await apiPost('CWStudioAsset',{
+      project: proj, label, asset_type:'Prompt', format,
+      notes: text, status:'Draft',
+      interaction_id:`PROMPT-CW-${Date.now()}-PMAJ`
+    });
+    res.textContent='✓ Prompt saved to asset library.';
+    res.className='save-result ok';
+    res.style.display='block';
+    document.getElementById('p-label').value='';
+    document.getElementById('p-text').value='';
+    document.getElementById('p-tags').value='';
+  } catch(e){
+    res.textContent='Save failed.';res.className='save-result er';res.style.display='block';
+  }
+}
+
+// init
+loadShotBoard();
+</script>
+</body>
+</html>
