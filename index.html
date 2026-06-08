@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CW Visual Studio — Collective Writings</title>
+  <title>CW Visual Studio â€” Collective Writings</title>
   <style>
     :root {
       --gold:#C9A84C;--gold-dim:rgba(201,168,76,0.1);--black:#080808;--surface:#111111;
@@ -76,6 +76,39 @@
     .save-result{margin-top:10px;padding:8px 12px;border-radius:4px;font-size:11px;display:none;}
     .ok{background:rgba(46,204,113,0.1);color:var(--green);border:1px solid rgba(46,204,113,0.2);}
     .er{background:rgba(231,76,60,0.1);color:var(--red);border:1px solid rgba(231,76,60,0.2);}
+
+    /* MANUSCRIPT DEVELOPMENT LANE */
+    .mdl-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px;margin-bottom:18px;}
+    @media(max-width:880px){.mdl-hero{grid-template-columns:1fr;}}
+    .mdl-card{background:linear-gradient(145deg,rgba(24,24,24,.96),rgba(10,10,10,.98));border:1px solid var(--border);border-radius:8px;padding:22px;}
+    .mdl-title{font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.1;margin-bottom:10px;}
+    .mdl-copy{color:rgba(242,240,235,.68);font-size:13px;line-height:1.8;max-width:680px;}
+    .mdl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+    .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--border);border-radius:4px;padding:9px 14px;font-size:9px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;text-decoration:none;}
+    .btn-ghost:hover{border-color:var(--gold);}
+    .lane-map{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px;}
+    @media(max-width:900px){.lane-map{grid-template-columns:repeat(2,1fr);}}
+    .lane-step{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:10px;min-height:72px;}
+    .lane-step b{display:block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+    .lane-step span{font-size:11px;color:var(--muted);line-height:1.4;}
+    .mdl-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:18px;}
+    @media(max-width:980px){.mdl-grid{grid-template-columns:1fr;}}
+    .project-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+    .project-table th,.project-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border2);font-size:12px;}
+    .project-table th{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.02);}
+    .project-table tr:hover td{background:rgba(201,168,76,.04);}
+    .status{font-size:8px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;border:1px solid var(--border);border-radius:20px;padding:3px 8px;white-space:nowrap;}
+    .status-green{color:var(--green);border-color:rgba(46,204,113,.35);background:rgba(46,204,113,.08);}
+    .status-amber{color:var(--amber);border-color:rgba(243,156,18,.35);background:rgba(243,156,18,.08);}
+    .status-red{color:var(--red);border-color:rgba(231,76,60,.35);background:rgba(231,76,60,.08);}
+    .gate-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+    .gate{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--surface2);border:1px solid var(--border2);border-radius:5px;padding:10px 12px;}
+    .gate span:first-child{font-size:12px;}
+    .handoff-box{background:#050505;border:1px solid var(--border);border-radius:6px;padding:14px;color:rgba(242,240,235,.78);font-size:12px;line-height:1.7;white-space:pre-wrap;margin-top:14px;}
+    .mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+    .mini-kpi{border:1px solid var(--border2);background:rgba(255,255,255,.025);border-radius:6px;padding:12px;}
+    .mini-kpi strong{display:block;color:var(--gold);font-size:22px;font-family:Georgia,'Times New Roman',serif;font-weight:400;}
+    .mini-kpi span{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
   </style>
 </head>
 <body>
@@ -83,21 +116,80 @@
   <div class="h-left">
     <div>
       <div class="h-logo">CW Visual Studio</div>
-      <div class="h-sub">Collective Writings · Creative Production Command Centre</div>
+      <div class="h-sub">Collective Writings Â· Creative Production Command Centre</div>
     </div>
   </div>
   <div class="pill pill-green"><span class="dot"></span>GCC Active</div>
 </header>
 <div class="tabs">
+  <div class="tab" onclick="switchTab('mdl')">MDL Control Room</div>
   <div class="tab active" onclick="switchTab('shotboard')">Shot Board</div>
   <div class="tab" onclick="switchTab('prompts')">Prompt Manager</div>
   <div class="tab" onclick="switchTab('assets')">Asset Library</div>
 </div>
 
+<!-- MDL CONTROL ROOM -->
+<div id="panel-mdl" class="panel">
+  <div class="sl">Collective Writings Manuscript Development Lane</div>
+  <div class="mdl-hero">
+    <div class="mdl-card">
+      <div class="mdl-title">Publishing control room.</div>
+      <p class="mdl-copy">
+        The MDL governs every Collective Writings manuscript from concept through release.
+        Use this page to stage projects, check production gates, brief the creative lane,
+        and keep canon, versions, assets, and release decisions in one place.
+      </p>
+      <div class="mini-kpis">
+        <div class="mini-kpi"><strong>7</strong><span>Lane stages</span></div>
+        <div class="mini-kpi"><strong>5</strong><span>Core gates</span></div>
+        <div class="mini-kpi"><strong>3</strong><span>Tonight queue</span></div>
+      </div>
+      <div class="mdl-actions">
+        <button class="btn-add" onclick="switchTab('prompts')">Open Prompt Manager</button>
+        <button class="btn-ghost" onclick="copyWritingLaneMandate()">Copy GPT Lane Mandate</button>
+      </div>
+    </div>
+    <div class="mdl-card">
+      <div class="sl">Lane Flow</div>
+      <div class="lane-map">
+        <div class="lane-step"><b>Concept</b><span>Premise, audience, lane fit.</span></div>
+        <div class="lane-step"><b>Bible</b><span>Canon, world, characters.</span></div>
+        <div class="lane-step"><b>Draft</b><span>Manuscript build and versioning.</span></div>
+        <div class="lane-step"><b>Edit</b><span>Development, line, proof.</span></div>
+        <div class="lane-step"><b>Production</b><span>Cover, EPUB, PDF, audio.</span></div>
+        <div class="lane-step"><b>Publication</b><span>Release decision and listing.</span></div>
+        <div class="lane-step"><b>Archive</b><span>SSOT, prior versions, evidence.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mdl-grid">
+    <div>
+      <div class="sl">Release Queue</div>
+      <table class="project-table" id="mdl-projects"></table>
+    </div>
+    <div>
+      <div class="mdl-card">
+        <div class="sl">Production Gates</div>
+        <div class="gate-list" id="mdl-gates"></div>
+      </div>
+      <div class="mdl-card" style="margin-top:18px">
+        <div class="sl">Writing Lane Handoff</div>
+        <p class="mdl-copy">
+          Copy this into the creative GPT lane when starting or continuing a manuscript.
+          It keeps that lane aligned to Collective Writings governance without forcing
+          the creative work to happen inside this dashboard.
+        </p>
+        <div class="handoff-box" id="writing-lane-mandate"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- SHOT BOARD -->
 <div id="panel-shotboard" class="panel active">
-  <div class="sl">Genesis B1 — Production Shot Board</div>
-  <div class="shot-grid" id="shot-grid"><div class="loading">Loading assets…</div></div>
+  <div class="sl">Genesis B1 â€” Production Shot Board</div>
+  <div class="shot-grid" id="shot-grid"><div class="loading">Loading assetsâ€¦</div></div>
 </div>
 
 <!-- PROMPT MANAGER -->
@@ -108,7 +200,7 @@
       <div>
         <label class="fl">Project / Series</label>
         <select class="fi" id="p-project">
-          <option>Genesis of the Ghost — B1</option>
+          <option>Genesis of the Ghost â€” B1</option>
           <option>Guy Clements Chronicles</option>
           <option>Mulwaree Echoes</option>
           <option>Hollow King of Goulburn</option>
@@ -122,7 +214,7 @@
     </div>
     <div style="margin-bottom:14px">
       <label class="fl">Prompt Text</label>
-      <textarea class="fi fi-ta" id="p-text" placeholder="Full cinematic scene prompt…"></textarea>
+      <textarea class="fi fi-ta" id="p-text" placeholder="Full cinematic scene promptâ€¦"></textarea>
     </div>
     <div class="form-row">
       <div>
@@ -143,13 +235,13 @@
     <button class="btn-add" onclick="savePrompt()">Save Prompt</button>
     <div class="save-result" id="save-result"></div>
   </div>
-  <div class="prompt-list" id="prompt-list"><div class="loading">Loading prompts…</div></div>
+  <div class="prompt-list" id="prompt-list"><div class="loading">Loading promptsâ€¦</div></div>
 </div>
 
 <!-- ASSET LIBRARY -->
 <div id="panel-assets" class="panel">
   <div class="sl">GCC Studio Assets</div>
-  <div class="asset-grid" id="asset-grid"><div class="loading">Loading assets…</div></div>
+  <div class="asset-grid" id="asset-grid"><div class="loading">Loading assetsâ€¦</div></div>
 </div>
 
 <script>
@@ -173,13 +265,87 @@ function switchTab(t) {
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
   document.getElementById('panel-'+t).classList.add('active');
-  const tabs=['shotboard','prompts','assets'];
+  const tabs=['mdl','shotboard','prompts','assets'];
   document.querySelectorAll('.tab')[tabs.indexOf(t)]?.classList.add('active');
+  if(t==='mdl') loadMDL();
   if(t==='assets') loadAssets();
   if(t==='prompts') loadPrompts();
 }
 
-// SHOT BOARD — pulls from CWStudioAsset filtered to GCC
+const mdlProjects = [
+  {code:'CW-MDL-TJCC-001',title:'Jason Clements and the Serpent of the Dreaming',lane:'TJCC Book 1',stage:'Publication',status:'GREEN',action:'Package for sale tonight'},
+  {code:'CW-MDL-TJCC-002',title:'Jason Clements and the Ivory Queen',lane:'TJCC Book 2',stage:'Publication',status:'GREEN',action:'Package for sale tonight'},
+  {code:'CW-MDL-TJCC-003',title:'Jason Clements and the Konigsmark Gambit',lane:'TJCC Book 3',stage:'Recovery',status:'RED',action:'Body overlaps Book 2 - recover true manuscript before sale'},
+  {code:'CW-MDL-MULW-001',title:'The Mulwaree Echoes: The Shifting Earth',lane:'Gift Release',stage:'Published',status:'GREEN',action:'Free memorial gift release'},
+  {code:'CW-MDL-GEN-000',title:'Ascension Protocol',lane:'Genesis of the Ghost',stage:'Teaser',status:'AMBER',action:'Three-chapter teaser and trailer lane'}
+];
+
+const mdlGates = [
+  ['Manuscript source verified','GREEN'],
+  ['Cover asset selected','AMBER'],
+  ['EPUB/PDF package generated','AMBER'],
+  ['Product/listing copy approved','AMBER'],
+  ['Release decision recorded','AMBER']
+];
+
+const writingLaneMandate = `Collective Writings MDL Creative Lane Mandate
+
+You are operating inside the Collective Writings Manuscript Development Lane.
+
+Keep the creative work alive, but preserve production discipline:
+- identify project code, book title, series, current stage, and version
+- respect canon, character continuity, timeline, and prior locked decisions
+- separate new creative drafting from editorial recommendations
+- flag contradictions instead of silently rewriting them
+- return output as one of: story bible, character note, chapter draft, development edit, line edit, release copy, or production note
+- do not mark a manuscript release-ready unless source, edit, proof, cover, EPUB/PDF, and release approval gates are satisfied
+
+Current priority:
+TJCC Books 1 and 2 may be packaged for sale.
+TJCC Book 3 is RED until the true Book 3 manuscript body is recovered or rebuilt.
+Genesis / Ascension remains a teaser lane.
+Mulwaree Echoes Book 1 remains a free memorial gift release.`;
+
+function statusClass(status){
+  if(status==='GREEN') return 'status status-green';
+  if(status==='RED') return 'status status-red';
+  return 'status status-amber';
+}
+
+function loadMDL(){
+  const table = document.getElementById('mdl-projects');
+  if(table){
+    table.innerHTML = `
+      <thead><tr><th>Code</th><th>Title</th><th>Lane</th><th>Stage</th><th>Status</th><th>Next Action</th></tr></thead>
+      <tbody>
+      ${mdlProjects.map(p=>`
+        <tr>
+          <td>${p.code}</td>
+          <td><strong>${p.title}</strong></td>
+          <td>${p.lane}</td>
+          <td>${p.stage}</td>
+          <td><span class="${statusClass(p.status)}">${p.status}</span></td>
+          <td>${p.action}</td>
+        </tr>
+      `).join('')}
+      </tbody>`;
+  }
+  const gates = document.getElementById('mdl-gates');
+  if(gates){
+    gates.innerHTML = mdlGates.map(([label,status])=>`
+      <div class="gate"><span>${label}</span><span class="${statusClass(status)}">${status}</span></div>
+    `).join('');
+  }
+  const mandate = document.getElementById('writing-lane-mandate');
+  if(mandate) mandate.textContent = writingLaneMandate;
+}
+
+async function copyWritingLaneMandate(){
+  await navigator.clipboard.writeText(writingLaneMandate);
+  alert('Writing lane mandate copied.');
+}
+
+// SHOT BOARD â€” pulls from CWStudioAsset filtered to GCC
 async function loadShotBoard() {
   const grid = document.getElementById('shot-grid');
   try {
@@ -191,7 +357,7 @@ async function loadShotBoard() {
       // Show canonical Genesis B1 shots from prompt pack
       grid.innerHTML = genesisShots.map((s,i) => `
         <div class="shot-card">
-          <div class="shot-img">Scene ${i+1} — No render yet</div>
+          <div class="shot-img">Scene ${i+1} â€” No render yet</div>
           <div class="shot-body">
             <div class="shot-label">GEN_B1_SCENE_${String(i+1).padStart(2,'0')}</div>
             <div class="shot-title">${s.title}</div>
@@ -206,10 +372,10 @@ async function loadShotBoard() {
       <div class="shot-card">
         <div class="shot-img">${a.url ? `<img src="${a.url}" alt="${a.label||''}" loading="lazy"/>` : 'No image'}</div>
         <div class="shot-body">
-          <div class="shot-label">${a.label||'—'}</div>
-          <div class="shot-title">${a.character||a.asset_type||'—'}</div>
+          <div class="shot-label">${a.label||'â€”'}</div>
+          <div class="shot-title">${a.character||a.asset_type||'â€”'}</div>
           <div class="shot-desc">${a.notes||''}</div>
-          <div class="shot-tags"><span class="stag">${a.format||'—'}</span><span class="stag">${a.status||'—'}</span></div>
+          <div class="shot-tags"><span class="stag">${a.format||'â€”'}</span><span class="stag">${a.status||'â€”'}</span></div>
         </div>
       </div>
     `).join('');
@@ -244,7 +410,7 @@ async function loadAssets() {
         <div class="asset-thumb">${a.url?`<img src="${a.url}" loading="lazy"/>`:'No image'}</div>
         <div class="asset-info">
           <div class="asset-name">${a.label||a.character||'Untitled'}</div>
-          <div class="asset-meta">${a.project||'—'} · ${a.format||'—'}</div>
+          <div class="asset-meta">${a.project||'â€”'} Â· ${a.format||'â€”'}</div>
         </div>
       </div>
     `).join('');
@@ -257,7 +423,7 @@ async function loadPrompts() {
   list.innerHTML = genesisShots.map((s,i)=>`
     <div class="prompt-item">
       <span class="prompt-num">${String(i+1).padStart(2,'0')}</span>
-      <span class="prompt-text">${s.title} — ${s.desc}</span>
+      <span class="prompt-text">${s.title} â€” ${s.desc}</span>
       <div class="prompt-tags-col">
         ${s.tags.map(t=>`<span class="stag">${t}</span>`).join('')}
         <button class="copy-btn" onclick="navigator.clipboard.writeText('${s.desc.replace(/'/g,"\\'")}')">Copy</button>
@@ -282,7 +448,7 @@ async function savePrompt() {
       notes: text, status:'Draft',
       interaction_id:`PROMPT-CW-${Date.now()}-PMAJ`
     });
-    res.textContent='✓ Prompt saved to asset library.';
+    res.textContent='âœ“ Prompt saved to asset library.';
     res.className='save-result ok';
     res.style.display='block';
     document.getElementById('p-label').value='';
@@ -294,7 +460,9 @@ async function savePrompt() {
 }
 
 // init
+loadMDL();
 loadShotBoard();
 </script>
 </body>
 </html>
+
